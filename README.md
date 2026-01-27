@@ -16,6 +16,8 @@ Database inrichten in xampp mySQL:
 *admin van mySQL starten
 *database importeren met behulp van het bestand gamedesign.sql
 
+server.js aanpassen: *In server.js staat een wachtwoord ingevuld, pas die aan of verwijder hem om het op jouw xampp te laten draaien
+
 Back end starten:
 *vanuit de commandprompt (bijvoorbeeld in VS-code) cd naar map "gamedesign"
 *in de commandprompt intypen node server.js
