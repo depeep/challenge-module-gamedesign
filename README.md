@@ -26,5 +26,8 @@ Bekijken:
 *dubbelklik in de map "gamedesign"op index.html
 (deze versie heeft nog geen elementen die een webserver vereisten)
 
+Login testen:
+ga in de terminal/commandprompt naar de map login *start de login server met node loginserver.js
+
 
 
