@@ -56,8 +56,66 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------
-  // ZOEKEN
+  // ZOEKEN vernieuwd met authorisatie als test
   // ------------------------------
+async function searchLeerling() {
+  // haal token uit localStorage
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    result.innerHTML = "Je bent niet ingelogd!";
+    return;
+  }
+
+  const params = new URLSearchParams({
+    id: idInput.value,
+    naam: naamInput.value,
+    gebruikersnaam: gebruikersnaamInput.value,
+    wachtwoord: wachtwoordInput.value,
+    actief: actiefInput.value
+  });
+
+  try {
+    const res = await fetch(`http://localhost:3000/leerlingen?${params}`, {
+      method: "GET",
+      // voeg token toe aan Authorization header
+      headers: {
+        "Authorization": "Bearer " + token
+      }
+    });
+
+    if (!res.ok) {
+      if (res.status === 403) {
+        result.innerHTML = "Geen toegang — alleen docenten mogen dit bekijken.";
+      } else if (res.status === 401) {
+        result.innerHTML = "Token ongeldig of verlopen — log opnieuw in.";
+      } else {
+        result.innerHTML = "Fout bij laden van gegevens.";
+      }
+      return;
+    }
+
+    const data = await res.json();
+
+    data.sort((a, b) =>
+      sortAscending
+        ? a.naam.localeCompare(b.naam)
+        : b.naam.localeCompare(a.naam)
+    );
+
+    if (data.length === 0) {
+      result.innerHTML = "Geen leerling gevonden";
+      return;
+    }
+
+    showResults(data);
+
+  } catch (err) {
+    console.error(err);
+    result.innerHTML = "Fout bij laden van gegevens.";
+  }
+}
+  /* //eerste versie zonder authorisatie
   async function searchLeerling() {
     const params = new URLSearchParams({
       id: idInput.value,
@@ -88,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
       result.innerHTML = "Fout bij laden van gegevens.";
     }
   }
-
+*/
   // ------------------------------
   // RESULTATEN TONEN
   // ------------------------------
